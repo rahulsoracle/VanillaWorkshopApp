@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Home – ElectroShop{% endblock %}
+{% block content %}
+<div class="row mb-3">
+    <div class="col-md-8">
+        <div class="input-group">
+        <input type="text" id="search-input" class="form-control" placeholder="Search products...">
+        <button class="btn btn-outline-secondary" type="button" id="search-btn">Search</button>
+    </div>
+    </div>
+    <div class="col-md-4 text-end">
+        {% if session.get('user') %}
+            <span class="text-light me-2">Hello, {{ session.get('user') }}</span>
+        {% endif %}
+    </div>
+</div>
+
+<div class="row" id="products-grid">
+    <!-- Product cards will be injected here by JS -->
+</div>
+{% endblock %}

@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}Submit Feedback{% endblock %}
+{% block content %}
+<h3 class="mb-4">Submit a Review</h3>
+{% if session.get('user') %}
+<form id="feedback-form">
+    <div class="mb-3">
+        <label class="form-label">Product</label>
+        <select id="product-select" class="form-select" required>
+            <option value="">Select a product</option>
+            <!-- Options will be populated via JS -->
+        </select>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Rating</label>
+        <select id="rating-select" class="form-select" required>
+            <option value="">Select rating</option>
+            <option value="5">5 – Excellent</option>
+            <option value="4">4 – Good</option>
+            <option value="3">3 – Average</option>
+            <option value="2">2 – Poor</option>
+            <option value="1">1 – Terrible</option>
+        </select>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Comment</label>
+        <textarea id="comment-text" class="form-control" rows="4" required></textarea>
+    </div>
+    <button type="submit" class="btn btn-primary">Submit Review</button>
+</form>
+{% else %}
+<p class="text-muted">Please log in to submit feedback.</p>
+{% endif %}
+{% endblock %}

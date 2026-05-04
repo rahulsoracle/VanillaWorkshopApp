@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}Product Details{% endblock %}
+{% block content %}
+<div class="row">
+    <div class="col-md-6">
+        <img id="product-image" src="" alt="Product Image" class="img-fluid rounded">
+    </div>
+    <div class="col-md-6">
+        <h2 id="product-name"></h2>
+        <p id="product-price" class="fs-4 text-primary"></p>
+        <p id="product-rating"></p>
+        <p id="product-description"></p>
+
+        <div class="input-group mb-3" style="max-width: 150px;">
+            <span class="input-group-text">Qty</span>
+            <input type="number" id="quantity-input" class="form-control" value="1" min="1">
+        </div>
+        <button id="buy-now-btn" class="btn btn-success">Buy Now</button>
+    </div>
+</div>
+
+<hr class="my-4">
+
+<h4>Customer Reviews</h4>
+<div id="feedback-list" class="mb-4">
+    <!-- Feedback items will be injected here -->
+</div>
+
+{% if session.get('user') %}
+<h5>Leave a Review</h5>
+<form id="feedback-form">
+    <div class="mb-2">
+        <label class="form-label">Rating</label>
+        <select id="rating-select" class="form-select" required>
+            <option value="">Select rating</option>
+            <option value="5">5 – Excellent</option>
+            <option value="4">4 – Good</option>
+            <option value="3">3 – Average</option>
+            <option value="2">2 – Poor</option>
+            <option value="1">1 – Terrible</option>
+        </select>
+    </div>
+    <div class="mb-2">
+        <label class="form-label">Comment</label>
+        <textarea id="comment-text" class="form-control" rows="3" required></textarea>
+    </div>
+    <button type="submit" class="btn btn-primary">Submit Review</button>
+</form>
+{% else %}
+<p class="text-muted">Log in to leave a review.</p>
+{% endif %}
+{% endblock %}
